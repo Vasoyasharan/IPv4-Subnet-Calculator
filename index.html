@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPv4 Subnet Calculator - Advanced Network Tool</title>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="floating-numbers">
+        <div class="number" style="left: 5%; animation-duration: 8s; top: 10%;">1</div>
+        <div class="number" style="left: 15%; animation-duration: 12s; top: 20%;">0</div>
+        <div class="number" style="left: 25%; animation-duration: 15s; top: 5%;">1</div>
+        <div class="number" style="left: 35%; animation-duration: 18s; top: 15%;">1</div>
+        <div class="number" style="left: 45%; animation-duration: 10s; top: 25%;">0</div>
+        <div class="number" style="left: 55%; animation-duration: 13s; top: 8%;">1</div>
+        <div class="number" style="left: 65%; animation-duration: 9s; top: 30%;">0</div>
+        <div class="number" style="left: 75%; animation-duration: 16s; top: 10%;">1</div>
+        <div class="number" style="left: 85%; animation-duration: 14s; top: 20%;">0</div>
+        <div class="number" style="left: 95%; animation-duration: 11s; top: 5%;">1</div>
+    </div>
+    <div class="container">
+        <h2>IPv4 Subnet Calculator</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">Advanced network subnet calculator with detailed analysis</p>
+        <form id="subnetForm">
+            <label for="ipAddress">IP Address</label>
+            <input type="text" id="ipAddress" name="ipAddress" placeholder="e.g., 192.168.1.1" required>
+
+            <label for="subnetMask">Subnet Mask</label>
+            <select id="subnetMask" name="subnetMask">
+                <option value="255.255.255.255">/32 - Host (255.255.255.255)</option>
+                <option value="255.255.255.254">/31 - Point-to-Point (255.255.255.254)</option>
+                <option value="255.255.255.252">/30 - 4 Hosts (255.255.255.252)</option>
+                <option value="255.255.255.248">/29 - 8 Hosts (255.255.255.248)</option>
+                <option value="255.255.255.240">/28 - 16 Hosts (255.255.255.240)</option>
+                <option value="255.255.255.224">/27 - 32 Hosts (255.255.255.224)</option>
+                <option value="255.255.255.192">/26 - 64 Hosts (255.255.255.192)</option>
+                <option value="255.255.255.128">/25 - 128 Hosts (255.255.255.128)</option>
+                <option value="255.255.255.0" selected>/24 - 256 Hosts (255.255.255.0)</option>
+                <option value="255.255.254.0">/23 - 512 Hosts (255.255.254.0)</option>
+                <option value="255.255.252.0">/22 - 1024 Hosts (255.255.252.0)</option>
+                <option value="255.255.248.0">/21 - 2048 Hosts (255.255.248.0)</option>
+                <option value="255.255.240.0">/20 - 4096 Hosts (255.255.240.0)</option>
+                <option value="255.255.224.0">/19 - 8192 Hosts (255.255.224.0)</option>
+                <option value="255.255.192.0">/18 - 16384 Hosts (255.255.192.0)</option>
+                <option value="255.255.128.0">/17 - 32768 Hosts (255.255.128.0)</option>
+                <option value="255.255.0.0">/16 - Class B (255.255.0.0)</option>
+                <option value="255.254.0.0">/15 (255.254.0.0)</option>
+                <option value="255.252.0.0">/14 (255.252.0.0)</option>
+                <option value="255.248.0.0">/13 (255.248.0.0)</option>
+                <option value="255.240.0.0">/12 (255.240.0.0)</option>
+                <option value="255.224.0.0">/11 (255.224.0.0)</option>
+                <option value="255.192.0.0">/10 (255.192.0.0)</option>
+                <option value="255.128.0.0">/9 (255.128.0.0)</option>
+                <option value="255.0.0.0">/8 - Class A (255.0.0.0)</option>
+            </select>
+
+            <button type="button" onclick="calculateSubnet()">Calculate Subnet</button>
+        </form>
+
+        <div class="results" id="results">
+            <h3>Calculation Results</h3>
+            <p id="cidr">CIDR Notation: </p>
+            <p id="networkAddress">Network Address: </p>
+            <p id="broadcastAddress">Broadcast Address: </p>
+            <p id="usableIPRange">Usable IP Range: </p>
+            <p id="totalHosts">Total Hosts: </p>
+            <p id="usableHosts">Usable Hosts: </p>
+            <p id="subnetMaskBinary">Binary Subnet Mask: </p>
+            <p id="ipClass">IP Class: </p>
+            <p id="wildcardMask">Wildcard Mask: </p>
+            <p id="ipType">IP Type: </p>
+        </div>
+    </div>
+
+    <!-- Subnet mask information table -->
+    <div class="container">
+        <h1>Subnet Mask Reference Chart</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;">Complete subnet information for all prefix sizes</p>
+        <table class="table">
+            <thead>
+                <tr>
+                  <th>CIDR</th>
+                  <th>Network Mask</th>
+                  <th>Usable Hosts per Subnet</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>/1</td>
+                  <td>128.0.0.0</td>
+                  <td>2,147,483,646</td>
+                </tr>
+                <tr>
+                  <td>/2</td>
+                  <td>192.0.0.0</td>
+                  <td>1,073,741,822</td>
+                </tr>
+                <tr>
+                  <td>/3</td>
+                  <td>224.0.0.0</td>
+                  <td>536,870,910</td>
+                </tr>
+                <tr>
+                  <td>/4</td>
+                  <td>240.0.0.0</td>
+                  <td>268,435,454</td>
+                </tr>
+                <tr>
+                  <td>/5</td>
+                  <td>248.0.0.0</td>
+                  <td>134,217,726</td>
+                </tr>
+                <tr>
+                  <td>/6</td>
+                  <td>252.0.0.0</td>
+                  <td>67,108,862</td>
+                </tr>
+                <tr>
+                  <td>/7</td>
+                  <td>254.0.0.0</td>
+                  <td>33,554,430</td>
+                </tr>
+                <tr>
+                  <td colspan="3" style="background: rgba(0, 212, 255, 0.1); text-align: center; font-weight: bold; color: var(--primary-color);">CLASS A</td>
+                </tr>
+                <tr>
+                  <td>/8</td>
+                  <td>255.0.0.0</td>
+                  <td>16,777,214</td>
+                </tr>
+                <tr>
+                  <td>/9</td>
+                  <td>255.128.0.0</td>
+                  <td>8,388,606</td>
+                </tr>
+                <tr>
+                  <td>/10</td>
+                  <td>255.192.0.0</td>
+                  <td>4,194,302</td>
+                </tr>
+                <tr>
+                  <td>/11</td>
+                  <td>255.224.0.0</td>
+                  <td>2,097,150</td>
+                </tr>
+                <tr>
+                  <td>/12</td>
+                  <td>255.240.0.0</td>
+                  <td>1,048,574</td>
+                </tr>
+                <tr>
+                  <td>/13</td>
+                  <td>255.248.0.0</td>
+                  <td>524,286</td>
+                </tr>
+                <tr>
+                  <td>/14</td>
+                  <td>255.252.0.0</td>
+                  <td>262,142</td>
+                </tr>
+                <tr>
+                  <td>/15</td>
+                  <td>255.254.0.0</td>
+                  <td>131,070</td>
+                </tr>
+                <tr>
+                  <td colspan="3" style="background: rgba(0, 212, 255, 0.1); text-align: center; font-weight: bold; color: var(--primary-color);">CLASS B</td>
+                </tr>
+                <tr>
+                  <td>/16</td>
+                  <td>255.255.0.0</td>
+                  <td>65,534</td>
+                </tr>
+                <tr>
+                  <td>/17</td>
+                  <td>255.255.128.0</td>
+                  <td>32,766</td>
+                </tr>
+                <tr>
+                  <td>/18</td>
+                  <td>255.255.192.0</td>
+                  <td>16,382</td>
+                </tr>
+                <tr>
+                  <td>/19</td>
+                  <td>255.255.224.0</td>
+                  <td>8,190</td>
+                </tr>
+                <tr>
+                  <td>/20</td>
+                  <td>255.255.240.0</td>
+                  <td>4,094</td>
+                </tr>
+                <tr>
+                  <td>/21</td>
+                  <td>255.255.248.0</td>
+                  <td>2,046</td>
+                </tr>
+                <tr>
+                  <td>/22</td>
+                  <td>255.255.252.0</td>
+                  <td>1,022</td>
+                </tr>
+                <tr>
+                  <td>/23</td>
+                  <td>255.255.254.0</td>
+                  <td>510</td>
+                </tr>
+                <tr>
+                  <td colspan="3" style="background: rgba(0, 212, 255, 0.1); text-align: center; font-weight: bold; color: var(--primary-color);">CLASS C</td>
+                </tr>
+                <tr>
+                  <td>/24</td>
+                  <td>255.255.255.0</td>
+                  <td>254</td>
+                </tr>
+                <tr>
+                  <td>/25</td>
+                  <td>255.255.255.128</td>
+                  <td>126</td>
+                </tr>
+                <tr>
+                  <td>/26</td>
+                  <td>255.255.255.192</td>
+                  <td>62</td>
+                </tr>
+                <tr>
+                  <td>/27</td>
+                  <td>255.255.255.224</td>
+                  <td>30</td>
+                </tr>
+                <tr>
+                  <td>/28</td>
+                  <td>255.255.255.240</td>
+                  <td>14</td>
+                </tr>
+                <tr>
+                  <td>/29</td>
+                  <td>255.255.255.248</td>
+                  <td>6</td>
+                </tr>
+                <tr>
+                  <td>/30</td>
+                  <td>255.255.255.252</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>/31</td>
+                  <td>255.255.255.254</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <td>/32</td>
+                  <td>255.255.255.255</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+        </table>
+    </div>
+
+    <!-- Educational Theory Section -->
+    <div class="container theory-section">
+        <h1>Understanding Subnetting</h1>
+        
+        <div class="theory-card">
+            <h3 class="theory-title">What is Subnetting?</h3>
+            <p class="theory-content">
+                Subnetting is the practice of dividing a TCP/IP network into smaller, more manageable pieces called subnets. When a network becomes too large to manage efficiently, excessive traffic can severely impact performance. By breaking the network into logical divisions, organizations can optimize network performance, improve security, and simplify administration. Each subnet operates as an independent network segment while remaining connected through routers.
+            </p>
+        </div>
+
+        <div class="theory-card">
+            <h3 class="theory-title">Why Use an IPv4 Subnet Calculator?</h3>
+            <p class="theory-content">
+                <strong>Network Planning:</strong> Every subnet has a unique address and is interconnected via routers. The router uses the network address and subnet mask to determine packet routing. Determining the optimal number of subnets and hosts per subnet requires careful calculation.<br><br>
+                <strong>Calculation Efficiency:</strong> While subnet calculations can be done manually, a subnet calculator eliminates human error and saves time. It instantly determines:<br>
+                • Number of possible subnets<br>
+                • Available hosts per subnet<br>
+                • Network and broadcast addresses<br>
+                • Host address ranges<br>
+                • Subnet masks in various formats
+            </p>
+        </div>
+
+        <div class="theory-card">
+            <h3 class="theory-title">Key Concepts</h3>
+            <div class="concepts-grid">
+                <div class="concept-item">
+                    <div class="concept-icon">🔢</div>
+                    <h4>Network Address</h4>
+                    <p>The first address in a subnet that identifies the network itself</p>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-icon">📡</div>
+                    <h4>Broadcast Address</h4>
+                    <p>The last address in a subnet used to send data to all hosts</p>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-icon">🎯</div>
+                    <h4>Subnet Mask</h4>
+                    <p>Determines which portion of IP address is network and which is host</p>
+                </div>
+                <div class="concept-item">
+                    <div class="concept-icon">🏠</div>
+                    <h4>Usable Hosts</h4>
+                    <p>Number of IP addresses available for devices (excluding network and broadcast)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h3 class="theory-title">IP Address Classes</h3>
+            <table class="theory-table">
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>First Octet Range</th>
+                        <th>Default Mask</th>
+                        <th>Maximum Hosts</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="class-label">Class A</td>
+                        <td>1-126</td>
+                        <td>/8 (255.0.0.0)</td>
+                        <td>16,777,214</td>
+                        <td>Large enterprises & ISPs</td>
+                    </tr>
+                    <tr>
+                        <td class="class-label">Class B</td>
+                        <td>128-191</td>
+                        <td>/16 (255.255.0.0)</td>
+                        <td>65,534</td>
+                        <td>Medium organizations</td>
+                    </tr>
+                    <tr>
+                        <td class="class-label">Class C</td>
+                        <td>192-223</td>
+                        <td>/24 (255.255.255.0)</td>
+                        <td>254</td>
+                        <td>Small businesses & home networks</td>
+                    </tr>
+                    <tr>
+                        <td class="class-label">Class D</td>
+                        <td>224-239</td>
+                        <td>N/A</td>
+                        <td>Multicast</td>
+                        <td>Reserved for multicast</td>
+                    </tr>
+                    <tr>
+                        <td class="class-label">Class E</td>
+                        <td>240-255</td>
+                        <td>N/A</td>
+                        <td>Reserved</td>
+                        <td>Research & experimental</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="theory-card">
+            <h3 class="theory-title">Private IP Ranges</h3>
+            <p class="theory-content">
+                The following IP address ranges are reserved for private networks and are not routed on the internet:
+            </p>
+            <div class="private-ranges">
+                <div class="range-item">
+                    <strong>Class A:</strong> 10.0.0.0 - 10.255.255.255 (10.0.0.0/8)
+                </div>
+                <div class="range-item">
+                    <strong>Class B:</strong> 172.16.0.0 - 172.31.255.255 (172.16.0.0/12)
+                </div>
+                <div class="range-item">
+                    <strong>Class C:</strong> 192.168.0.0 - 192.168.255.255 (192.168.0.0/16)
+                </div>
+                <div class="range-item">
+                    <strong>Link-Local:</strong> 169.254.0.0 - 169.254.255.255 (169.254.0.0/16)
+                </div>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h3 class="theory-title">CIDR Notation Explained</h3>
+            <p class="theory-content">
+                CIDR (Classless Inter-Domain Routing) notation simplifies subnet representation. The format is IP_ADDRESS/PREFIX_LENGTH, where PREFIX_LENGTH indicates how many bits are used for the network portion.<br><br>
+                <strong>Example:</strong> 192.168.1.0/24<br>
+                • 192.168.1.0 = Network Address<br>
+                • /24 = First 24 bits are network, remaining 8 bits are for hosts<br>
+                • Supports 256 total addresses (254 usable hosts)
+            </p>
+        </div>
+    </div>
+
+<footer>
+  <div class="footer-links">
+      <a href="https://github.com/Vasoyasharan" target="_blank" title="GitHub"><img src="./social-images/github.png" alt="GitHub"></a>
+      <a href="https://www.linkedin.com/in/sharan-root" target="_blank" title="LinkedIn"><img src="./social-images/linkedin.png" alt="LinkedIn"></a>
+  </div>
+  <p>Copyright &copy; 2025 IPv4 Subnet Calculator | All Rights Reserved</p>
+  <p style="font-size: 0.8em; margin-top: 5px;">Built with &hearts; for Network Engineers</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
